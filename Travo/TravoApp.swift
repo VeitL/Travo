@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct TravoApp: App {
+    @StateObject private var tripViewModel = TripViewModel()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(tripViewModel)
+                .preferredColorScheme(.none) // Respects system setting
         }
     }
 }
